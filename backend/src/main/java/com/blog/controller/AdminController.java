@@ -16,7 +16,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -69,8 +71,13 @@ public class AdminController {
                 ? ((Number) articleData.get("categoryId")).longValue() 
                 : null;
             
-            @SuppressWarnings("unchecked")
-            Set<String> tagNames = (Set<String>) articleData.get("tagNames");
+            Set<String> tagNames = new HashSet<>();
+            Object tagNamesObj = articleData.get("tagNames");
+            if (tagNamesObj instanceof Collection) {
+                @SuppressWarnings("unchecked")
+                Collection<String> tagNamesCollection = (Collection<String>) tagNamesObj;
+                tagNames = new HashSet<>(tagNamesCollection);
+            }
 
             Article created = articleService.create(article, categoryId, tagNames);
             result.put("success", true);
@@ -100,8 +107,13 @@ public class AdminController {
                 ? ((Number) articleData.get("categoryId")).longValue() 
                 : null;
             
-            @SuppressWarnings("unchecked")
-            Set<String> tagNames = (Set<String>) articleData.get("tagNames");
+            Set<String> tagNames = new HashSet<>();
+            Object tagNamesObj = articleData.get("tagNames");
+            if (tagNamesObj instanceof Collection) {
+                @SuppressWarnings("unchecked")
+                Collection<String> tagNamesCollection = (Collection<String>) tagNamesObj;
+                tagNames = new HashSet<>(tagNamesCollection);
+            }
 
             Article updated = articleService.update(id, article, categoryId, tagNames);
             result.put("success", true);
